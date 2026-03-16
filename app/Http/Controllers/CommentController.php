@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 
 class CommentController extends Controller
 {
-    public function get(GetCommentAction $action, Request $request, ?int $id)
+    public function get(GetCommentAction $action, Request $request, ?int $id = null)
     {
         $userId = Auth::id();
 

@@ -2,23 +2,20 @@
 
 namespace App\Models;
 
-use \Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Comment extends Model
 {
+    use HasFactory;
     protected $fillable = ['text', 'user_id', 'date'];
 
     public static function getCommentsByMonth(int $userId, int $year, int $month)
     {
-        return DB::select(
-            "SELECT *
-            FROM comments
-            WHERE user_id = ?
-            AND DATE_PART('year', date) = ?
-            AND DATE_PART('month', date) = ?
-            ORDER BY created_at DESC",
-            [$userId, $year, $month]
-        );
+        return self::where('user_id', $userId)
+            ->whereYear('date', $year)
+            ->whereMonth('date', $month)
+            ->orderByDesc('created_at')
+            ->get();
     }
 }

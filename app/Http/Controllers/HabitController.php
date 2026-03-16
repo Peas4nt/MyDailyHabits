@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 
 class HabitController extends Controller
 {
-    public function get(GetHabitAction $action, ?int $id)
+    public function get(GetHabitAction $action, ?int $id = null)
     {
         $userId = Auth::id();
 

@@ -19,7 +19,7 @@ class GetCommentAction
         }
         else {
             return [
-                'comments' => $this->getCommentsByMonth($userId, $date->year, $date->$month),
+                'comments' => $this->getCommentsByMonth($userId, $date->year, $date->month),
                 'success' => true,
             ];
         }
