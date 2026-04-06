@@ -1,5 +1,5 @@
 import axios from "axios";
-import { AUTH_TOKEN_KEY } from "@/constants/auth";
+import { AUTH_TOKEN_KEY } from "@/constants";
 
 const http = axios.create({
   baseURL: import.meta.env.VITE_API_URL,

@@ -13,17 +13,15 @@ class ShowHomePageAction
         $date = $this->resolveMonth($year, $month);
 
         return [
-            'year'              => $date->year,
-            'month'             => [
-                'id'            => $date->month,
-                'name'          => $date->format('F'),
+            'year' => $date->year,
+            'month' => [
+                'id' => $date->month,
+                'name' => $date->format('F'),
             ],
-            'nextMonthUrl'      => $this->nextMonthUrl($date),
-            'previousMonthUrl'  => $this->previousMonthUrl($date),
-            'days'              => $this->getMonthDays($date),
-            'habits'            => $habits = Habit::getAll($userId),
-            'habitsStatuses'    => $this->getAllHabitsStatuses($date, $habits),
-            'comments'          => $this->getCommentsByMonth($userId, $date),
+            'days' => $this->getMonthDays($date),
+            'habits' => $habits = Habit::getAll($userId),
+            'habitsStatuses' => $this->getAllHabitsStatuses($date, $habits),
+            'comments' => $this->getCommentsByMonth($userId, $date),
         ];
     }
 
@@ -34,49 +32,31 @@ class ShowHomePageAction
             : now();
     }
 
-    private function nextMonthUrl(\Carbon\Carbon $date): string
-    {
-        $next = $date->copy()->addMonth();
-
-        return route('home', [
-            'year'  => $next->year,
-            'month' => $next->month,
-        ]);
-    }
-
-    private function previousMonthUrl(\Carbon\Carbon $date): string
-    {
-        $previous = $date->copy()->subMonth();
-
-        return route('home', [
-            'year'  => $previous->year,
-            'month' => $previous->month,
-        ]);
-    }
-
     private function getMonthDays(\Carbon\Carbon $date): array
     {
         $days = [];
 
-        for ($day = 1; $day <= $date->daysInMonth; $day++) {
+        for ($day = 1; $day <= $date->daysInMonth; $day++)
+        {
             $current = $date->copy()->day($day);
 
             $days[] = [
-                'day'           => $day,                     // 1..31
+                'day' => $day,                     // 1..31
                 'weekday_short' => $current->format('D')[0],       // M, T...
-                'weekday'       => $current->format('l'),  // Monday
-                'date'          => $current->toDateString(),    // YYYY-MM-DD
-                'is_weekend'    => $current->isWeekend(),    // true/false
+                'weekday' => $current->format('l'),  // Monday
+                'date' => $current->toDateString(),    // YYYY-MM-DD
+                'is_weekend' => $current->isWeekend(),    // true/false
             ];
         }
 
         return $days;
     }
 
-    private function getAllHabitsStatuses(\Carbon\Carbon $date,\Illuminate\Database\Eloquent\Collection $habits): array
+    private function getAllHabitsStatuses(\Carbon\Carbon $date, \Illuminate\Database\Eloquent\Collection $habits): array
     {
         $allHabitsStatuses = [];
-        foreach ($habits as $habit) {
+        foreach ($habits as $habit)
+        {
             $allHabitsStatuses[$habit->id] = $this->getHabitStatuses($date, $habit);
         }
         return $allHabitsStatuses;
@@ -93,7 +73,8 @@ class ShowHomePageAction
             ->get()
             ->keyBy('date');
 
-        for ($day = 1; $day <= $date->daysInMonth; $day++) {
+        for ($day = 1; $day <= $date->daysInMonth; $day++)
+        {
             $current = $date->copy()->day($day);
 
             $statusArray = $statuses->get($current->toDateString());
@@ -101,9 +82,9 @@ class ShowHomePageAction
             $status = $statusArray ? $statusArray->status : 0;
 
             $habitStatusesMonthDays[] = [
-                'day'     => $current,                     // 1..31
-                'date'    => $current->toDateString(),    // YYYY-MM-DD
-                'status'   => $status,                 // 2 - done, 1 - planned, 0 - none
+                'day' => $current,                     // 1..31
+                'date' => $current->toDateString(),    // YYYY-MM-DD
+                'status' => $status,                   // 2 - done, 1 - planned, 0 - none
             ];
         }
 

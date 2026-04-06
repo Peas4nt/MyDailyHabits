@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Auth;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class RegisterRequest extends FormRequest
 {
@@ -17,7 +19,6 @@ class RegisterRequest extends FormRequest
                 'regex:/[A-Z]/',
                 'regex:/[0-9]/',
             ],
-            'password-repeat' => 'required|same:password',
         ];
     }
 
@@ -27,5 +28,18 @@ class RegisterRequest extends FormRequest
             'password.regex' =>
                 'Password must contain at least one uppercase letter and one number.',
         ];
+    }
+
+    protected function failedValidation(Validator $validator): void
+    {
+        throw new HttpResponseException(
+            response()->json(
+                [
+                    'message' => 'The given data was invalid.',
+                    'errors'  => $validator->errors(),
+                ],
+                422
+            )
+        );
     }
 }

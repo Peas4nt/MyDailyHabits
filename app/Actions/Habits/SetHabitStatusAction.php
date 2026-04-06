@@ -2,7 +2,6 @@
 
 namespace App\Actions\Habits;
 
-use \App\Models\Habit;
 use \App\Models\HabitStatus;
 
 class SetHabitStatusAction

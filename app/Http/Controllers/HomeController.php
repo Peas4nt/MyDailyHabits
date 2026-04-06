@@ -9,13 +9,13 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function homePage(Request $request, ShowHomePageAction $action)
+    public function homeGet(Request $request, ShowHomePageAction $action)
     {
         $userId = Auth::id();
 
         $year = $request->query('year');
         $month = $request->query('month');
 
-        return view('main.home', $action->execute($userId, $year, $month));
+        return $action->execute($userId, $year, $month);
     }
 }

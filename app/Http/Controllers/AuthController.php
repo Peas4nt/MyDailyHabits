@@ -11,34 +11,18 @@ use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
-    public function signupPage()
-    {
-        return view('auth.signup');
-    }
-
     public function signupPost(RegisterRequest $request, RegisterUserAction $action)
     {
-        $action->execute($request->validated());
-
-        return redirect()->route('login');
-    }
-
-    public function signinPage()
-    {
-        return view('auth.signin');
+        return response()->json($action->execute($request->validated()));
     }
 
     public function signinPost(LoginRequest $request, LoginUserAction $action)
     {
-        $action->execute($request->validated(), true);
-
-        return redirect()->route('home');
+        return response()->json($action->execute($request->validated(), true));
     }
 
-    public function logout(Request $request, LogoutUserAction $action)
+    public function logoutPost(Request $request, LogoutUserAction $action)
     {
-        $action->execute($request);
-
-        return redirect()->route('login');
+        return $action->execute($request);
     }
 }

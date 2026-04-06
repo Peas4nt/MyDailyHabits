@@ -7,6 +7,12 @@ This is my **first Laravel project**, created as a test project to practice Lara
 
 ---
 
+## Versions
+- Blade version: https://github.com/Peas4nt/MyDailyHabits
+- Ract varsion: https://github.com/Peas4nt/MyDailyHabitstree/react-version
+
+---
+
 ## 🚀 Project Overview
 
 The application allows users to:
@@ -49,7 +55,7 @@ Example models:
 - User
 - Habit
 - Comment
-- HabitProgress (if implemented)
+- HabitProgress
 
 Relationships:
 
@@ -67,7 +73,6 @@ Controllers:
 - Handle HTTP requests
 - Validate input data
 - Call Action classes
-- Return Blade views or redirects
 
 Controllers stay clean by delegating business logic to Actions.
 
@@ -82,8 +87,8 @@ All tables are created using Laravel **migrations**.
 Main tables:
 
 - users
-- habits (user_id → users.id)
-- comments (habit_id → habits.id)
+- habits
+- comments
 
 Foreign keys and cascade deletes are configured where necessary.
 

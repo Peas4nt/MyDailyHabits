@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { AUTH_TOKEN_KEY } from "@/constants/auth";
+import { AUTH_TOKEN_KEY } from "@/constants";
 
 export function useAuthToken() {
     const setToken = useCallback((token: string) => {

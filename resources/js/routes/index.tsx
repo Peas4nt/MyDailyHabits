@@ -1,7 +1,7 @@
 import { Routes, Route, BrowserRouter } from "react-router-dom";
 import Signup from "@/pages/Auth/signup";
 import Signin from "@/pages/Auth/signin";
-import Dashboard from "@/pages/Dashboard/dashboard";
+import Dashboard from "@/pages/Dashboard/Dashboard";
 import AuthLayout from "@/components/layouts/authLayout";
 import NoAuthLayout from "@/components/layouts/noAuthLayout";
 
