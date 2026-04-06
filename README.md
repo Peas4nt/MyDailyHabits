@@ -9,7 +9,7 @@ This is my **first Laravel project**, created as a test project to practice Lara
 
 ## Versions
 - Blade version: https://github.com/Peas4nt/MyDailyHabits
-- Ract varsion: https://github.com/Peas4nt/MyDailyHabitstree/react-version
+- React version: https://github.com/Peas4nt/MyDailyHabits/tree/react-version
 
 ---
 
@@ -92,7 +92,15 @@ Main tables:
 
 Foreign keys and cascade deletes are configured where necessary.
 
-To run migrations:
+## ⚙️ Installation & Setup
 
 ```bash
+# Run database migrations
 php artisan migrate
+
+# Install frontend dependencies
+npm install
+
+# Build assets
+npm run build
+```
